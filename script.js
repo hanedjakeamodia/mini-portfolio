@@ -1,133 +1,107 @@
 
-// Hide the opening screen after the page loads.
+// Wait for the page to load
 window.addEventListener("load", () => {
   const loader = document.getElementById("loader");
-  window.setTimeout(() => loader.classList.add("hidden"), 450);
+
+  setTimeout(() => {
+    loader.classList.add("hide");
+  }, 700);
 });
 
-// Rotating role text in the hero section.
-const typedRole = document.getElementById("typedRole");
-const roles = ["BSIT Student", "Aspiring Developer", "Creative Learner"];
-let roleIndex = 0;
-let letterIndex = 0;
-let deleting = false;
+// Automatically update copyright year
+document.getElementById("year").textContent = new Date().getFullYear();
 
-function typeRole() {
-  if (!typedRole) return;
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+const navItems = document.querySelectorAll(".nav-link");
 
-  const currentRole = roles[roleIndex];
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
 
-  if (deleting) {
-    letterIndex--;
-  } else {
-    letterIndex++;
-  }
+navItems.forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+  });
+});
 
-  typedRole.textContent = currentRole.slice(0, letterIndex);
+// Reveal elements when scrolling
+const revealElements = document.querySelectorAll(".reveal");
 
-  let delay = deleting ? 55 : 95;
-
-  if (!deleting && letterIndex === currentRole.length) {
-    deleting = true;
-    delay = 1250;
-  } else if (deleting && letterIndex === 0) {
-    deleting = false;
-    roleIndex = (roleIndex + 1) % roles.length;
-    delay = 350;
-  }
-
-  window.setTimeout(typeRole, delay);
-}
-
-typeRole();
-
-// Reveal sections when they enter the screen.
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach((entry) => {
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+      revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.14 });
+}, {
+  threshold: 0.12
+});
 
-document.querySelectorAll(".reveal").forEach((element) => {
+revealElements.forEach(element => {
   revealObserver.observe(element);
 });
 
-// Animate skill bars.
-const skillsSection = document.querySelector("#skills");
-let skillsAnimated = false;
+// Animate skill bars when visible
+const skillItems = document.querySelectorAll(".skill-item");
 
-if (skillsSection) {
-  const skillsObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !skillsAnimated) {
-        document.querySelectorAll(".skill-track span").forEach((bar) => {
-          bar.style.width = `${bar.dataset.level || 0}%`;
-        });
-
-        skillsAnimated = true;
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.25 });
-
-  skillsObserver.observe(skillsSection);
-}
-
-// Mobile navigation menu.
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    });
-  });
-}
-
-// Highlight the active navigation link.
-const pageSections = document.querySelectorAll("main section[id]");
-const pageNavLinks = document.querySelectorAll(".nav-link");
-
-const activeSectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
     if (entry.isIntersecting) {
-      pageNavLinks.forEach((link) => {
+      entry.target.classList.add("visible");
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.4
+});
+
+skillItems.forEach(item => {
+  skillObserver.observe(item);
+});
+
+// Highlight navigation link based on current section
+const sections = document.querySelectorAll("main section[id]");
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(link => {
         link.classList.toggle(
           "active",
-          link.getAttribute("href") === `#${entry.target.id}`
+          link.getAttribute("href") === "#" + entry.target.id
         );
       });
     }
   });
-}, { rootMargin: "-35% 0px -55% 0px" });
-
-pageSections.forEach((section) => {
-  activeSectionObserver.observe(section);
+}, {
+  rootMargin: "-35% 0px -55% 0px"
 });
 
-// Mouse-following glow effect.
-const cursorGlow = document.querySelector(".cursor-glow");
+sections.forEach(section => {
+  sectionObserver.observe(section);
+});
 
-if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
-  window.addEventListener("pointermove", (event) => {
-    cursorGlow.style.left = `${event.clientX}px`;
-    cursorGlow.style.top = `${event.clientY}px`;
+// Subtle cursor glow on desktop
+const cursorGlow = document.getElementById("cursorGlow");
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener("mousemove", (event) => {
+    cursorGlow.style.left = event.clientX + "px";
+    cursorGlow.style.top = event.clientY + "px";
   });
 }
 
-// Automatically update the footer year.
-const year = document.getElementById("year");
+// Slight parallax movement for the hero artwork
+const heroArt = document.querySelector(".hero-art");
 
-if (year) {
-  year.textContent = new Date().getFullYear();
+if (heroArt && window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener("mousemove", (event) => {
+    const x = (event.clientX / window.innerWidth - 0.5) * 8;
+    const y = (event.clientY / window.innerHeight - 0.5) * 8;
+
+    heroArt.style.transform = `translate(${x}px, ${y}px)`;
+  });
 }
