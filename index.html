@@ -2,310 +2,421 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Haned Jake Amodia - Personal Portfolio">
-    <title>Haned Jake Amodia | Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Haned Jake Amodia — IT student, creative thinker, and aspiring developer.">
+  <title>Haned Jake Amodia | Creative Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Loading Screen -->
-    <div class="loader" id="loader">
-        <div class="loader-circle"></div>
-        <p>WELCOME TO MY PORTFOLIO</p>
+  <div class="page-loader" id="loader">
+    <div class="loader-orbit"></div>
+    <p>ENTERING HANED'S WORLD</p>
+  </div>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header class="site-header">
+    <a href="#home" class="logo">H<span>.</span>J.A</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#journey" class="nav-link">Journey</a>
+      <a href="#contact" class="nav-link nav-contact">Let's Talk ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero section" id="home">
+      <div class="hero-noise"></div>
+
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> WELCOME TO MY DIGITAL SPACE</p>
+
+        <h1>
+          HANED<br>
+          <span class="outline-text">JAKE</span><br>
+          <em>AMODIA.</em>
+        </h1>
+
+        <p class="hero-description">
+          An IT student with a creative mind, a curious heart,
+          and a passion for turning ideas into digital experiences.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="primary-button">Explore my work <span>↗</span></a>
+          <a href="#about" class="text-button">Discover my story ↓</a>
+        </div>
+
+        <div class="hero-bottom-note">
+          <span>BASED IN THE PHILIPPINES</span>
+          <span>BSIT STUDENT · CREATIVE EXPLORER</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract animated 3D artwork">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
+        <div class="planet planet-main"></div>
+        <div class="planet planet-small"></div>
+        <div class="planet planet-gold"></div>
+
+        <div class="floating-ring ring-one"></div>
+        <div class="floating-ring ring-two"></div>
+
+        <div class="art-label label-top">CREATIVE MIND / 01</div>
+        <div class="art-label label-bottom">DESIGN · CODE · CREATE</div>
+
+        <div class="portrait-frame">
+          <div class="portrait-backdrop"></div>
+          <img src="haned.png" alt="Portrait of Haned Jake Amodia" class="portrait-img"
+               onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='grid';">
+          <div class="portrait-fallback" id="portraitFallback">
+            <span>HJA</span>
+            <small>YOUR PHOTO</small>
+          </div>
+        </div>
+
+        <div class="floating-tag tag-one">✦ Always learning</div>
+        <div class="floating-tag tag-two">Ideas into reality</div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span></span>
+        SCROLL TO EXPLORE
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>CREATIVE THINKER ✳</span><span>ASPIRING DEVELOPER ✳</span>
+        <span>ALWAYS LEARNING ✳</span><span>BUILDING IDEAS ✳</span>
+        <span>CREATIVE THINKER ✳</span><span>ASPIRING DEVELOPER ✳</span>
+        <span>ALWAYS LEARNING ✳</span><span>BUILDING IDEAS ✳</span>
+      </div>
     </div>
 
-    <!-- Mouse Glow -->
-    <div class="cursor-glow"></div>
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / A LITTLE ABOUT ME</p>
+        <h2>More than just<br><em>lines of code.</em></h2>
+      </div>
 
-    <!-- Navigation -->
-    <header class="navbar">
-        <a href="#home" class="logo">H<span>.</span>J</a>
+      <div class="about-layout">
+        <div class="about-visual reveal">
+          <div class="about-orbit"></div>
+          <div class="about-sphere"></div>
+          <div class="about-glass-card">
+            <span class="mini-star">✳</span>
+            <p>LEARNING<br>GROWING<br><em>CREATING.</em></p>
+            <small>MY PERSONAL PHILOSOPHY</small>
+          </div>
+          <span class="visual-caption">A WORK IN PROGRESS — JUST LIKE ME.</span>
+        </div>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
+        <div class="about-text reveal">
+          <p class="large-copy">
+            Hello! I'm <span>Haned Jake Amodia</span>, an Information
+            Technology student who enjoys exploring the world of
+            technology and creativity.
+          </p>
+          <p>
+            I believe every great project begins with curiosity.
+            I'm currently learning how to build websites, understand
+            programming, and create digital experiences that are both
+            useful and visually meaningful.
+          </p>
+          <p>
+            I'm still growing, experimenting, and discovering what
+            I can do. Every challenge is another opportunity to learn
+            something new.
+          </p>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-            ☰
-        </button>
-    </header>
+          <div class="about-facts">
+            <div><strong>01</strong><span>Curious by nature</span></div>
+            <div><strong>02</strong><span>Creative in progress</span></div>
+            <div><strong>03</strong><span>Always improving</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <main>
+    <!-- SKILLS -->
+    <section class="skills section" id="skills">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / WHAT I'M EXPLORING</p>
+        <h2>Skills & <em>interests.</em></h2>
+        <p class="section-intro">A growing collection of tools and skills I'm learning along the way.</p>
+      </div>
 
-        <!-- Hero Section -->
-        <section class="hero" id="home">
-            <div class="hero-content reveal">
-                <p class="eyebrow">HELLO, WELCOME TO MY WORLD</p>
+      <div class="skills-layout">
+        <div class="skill-orb-area reveal">
+          <div class="skill-orb-ring"></div>
+          <div class="skill-orb">
+            <span>MY<br><em>TOOLKIT</em></span>
+          </div>
+          <span class="orbit-word word-html">HTML</span>
+          <span class="orbit-word word-css">CSS</span>
+          <span class="orbit-word word-js">JS</span>
+          <span class="orbit-word word-java">JAVA</span>
+        </div>
 
-                <h1>
-                    I'm <span class="highlight">Haned Jake</span><br>
-                    Amodia.
-                </h1>
+        <div class="skill-list reveal">
+          <div class="skill-item">
+            <div class="skill-info"><span>HTML</span><small>Web structure</small></div>
+            <div class="skill-line"><span style="--level: 80%"></span></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>CSS</span><small>Web styling</small></div>
+            <div class="skill-line"><span style="--level: 70%"></span></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>JavaScript</span><small>Interactive websites</small></div>
+            <div class="skill-line"><span style="--level: 45%"></span></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>Java</span><small>Programming fundamentals</small></div>
+            <div class="skill-line"><span style="--level: 50%"></span></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><span>UI / UX</span><small>Design exploration</small></div>
+            <div class="skill-line"><span style="--level: 55%"></span></div>
+          </div>
+          <p class="skill-note">Skill levels are personal learning estimates, not professional certifications.</p>
+        </div>
+      </div>
+    </section>
 
-                <h2 class="hero-role">
-                    An aspiring <span id="typedText">Web Developer</span>
-                </h2>
+    <!-- PROJECTS -->
+    <section class="projects section" id="projects">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / SELECTED CREATIONS</p>
+        <h2>Ideas taking<br><em>shape.</em></h2>
+        <p class="section-intro">
+          A showcase of my learning projects, practice work, and creative concepts.
+        </p>
+      </div>
 
-                <p class="hero-description">
-                    A BSIT student who loves exploring technology,
-                    learning new skills, and turning creative ideas
-                    into meaningful digital experiences.
-                </p>
+      <div class="project-grid">
 
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">Explore My Work</a>
-                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+        <article class="project-card project-large reveal">
+          <div class="project-art dashboard-art">
+            <div class="mock-window">
+              <div class="mock-top"><i></i><i></i><i></i><span>STUDENT SPACE</span></div>
+              <div class="mock-content">
+                <div class="mock-sidebar"></div>
+                <div class="mock-main">
+                  <div class="mock-heading"></div>
+                  <div class="mock-stats"><i></i><i></i><i></i></div>
+                  <div class="mock-chart"></div>
                 </div>
-
-                <div class="social-text">
-                    <span>CREATIVE MIND.</span>
-                    <span>CONTINUOUS LEARNER.</span>
-                </div>
+              </div>
             </div>
+            <span class="art-index">01</span>
+          </div>
+          <div class="project-details">
+            <div><span class="project-type">WEB DESIGN CONCEPT</span><h3>Student Dashboard</h3></div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p>A dashboard concept for organizing student information, activities, and academic progress.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>UI DESIGN</span></div>
+        </article>
 
-            <!-- Profile Picture -->
-            <div class="hero-art reveal">
-                <div class="profile-photo">
-                    <img src="haned.jpg" alt="Haned Jake Amodia">
-                </div>
-
-                <div class="floating-card card-one">
-                    <span>✦</span> Creative
-                </div>
-
-                <div class="floating-card card-two">
-                    <span>⌘</span> Developer
-                </div>
-
-                <div class="decorative-circle circle-one"></div>
-                <div class="decorative-circle circle-two"></div>
+        <article class="project-card reveal">
+          <div class="project-art enrollment-art">
+            <div class="enroll-paper">
+              <span>ENROLLMENT FORM</span>
+              <i></i><i></i><i></i><i></i>
+              <div class="enroll-stamp">STUDENT<br>RECORD</div>
             </div>
+            <span class="art-index">02</span>
+          </div>
+          <div class="project-details">
+            <div><span class="project-type">PROGRAMMING PRACTICE</span><h3>Enrollment System</h3></div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p>A practice project exploring student records and enrollment workflows.</p>
+          <div class="project-tags"><span>JAVA</span><span>LOGIC</span></div>
+        </article>
 
-            <div class="scroll-indicator">
-                <span>SCROLL TO EXPLORE</span>
-                <div class="scroll-line"></div>
+        <article class="project-card reveal">
+          <div class="project-art portfolio-art">
+            <div class="mini-browser">
+              <span>MY DIGITAL SPACE</span>
+              <strong>CREATE<br><em>YOUR WORLD.</em></strong>
+              <div class="mini-circle"></div>
             </div>
-        </section>
+            <span class="art-index">03</span>
+          </div>
+          <div class="project-details">
+            <div><span class="project-type">PERSONAL WEB PROJECT</span><h3>Personal Portfolio</h3></div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p>This portfolio website, built to present my background, skills, and work.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div>
+        </article>
 
-        <!-- About Section -->
-        <section class="about section" id="about">
-            <div class="section-heading reveal">
-                <p class="eyebrow">GET TO KNOW ME</p>
-                <h2>About <span class="highlight">Me</span></h2>
-                <p>A little introduction about who I am.</p>
+        <article class="project-card reveal">
+          <div class="project-art task-art">
+            <div class="task-board">
+              <span>MY DAILY FLOW</span>
+              <div>✓ &nbsp; Plan the day</div>
+              <div>✓ &nbsp; Learn something new</div>
+              <div>○ &nbsp; Finish a project</div>
+              <div>○ &nbsp; Keep creating</div>
             </div>
+            <span class="art-index">04</span>
+          </div>
+          <div class="project-details">
+            <div><span class="project-type">UI / UX CONCEPT</span><h3>Task Management App</h3></div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p>A simple productivity app concept for organizing daily tasks and goals.</p>
+          <div class="project-tags"><span>UI DESIGN</span><span>PROTOTYPING</span></div>
+        </article>
 
-            <div class="about-container">
-                <div class="about-decoration reveal">
-                    <div class="about-box">
-                        <span class="about-symbol">✧</span>
-                        <h3>Learning Today,<br>Creating Tomorrow.</h3>
-                        <p>Growing through every experience.</p>
-                    </div>
-                </div>
-
-                <div class="about-content reveal">
-                    <h3>Hello! I'm Haned Jake Amodia.</h3>
-
-                    <p>
-                        I am a Bachelor of Science in Information Technology
-                        student with an interest in technology, web development,
-                        and multimedia.
-                    </p>
-
-                    <p>
-                        I enjoy learning new things, exploring creative ideas,
-                        and improving my skills. I believe that every project
-                        is an opportunity to learn, grow, and become better.
-                    </p>
-
-                    <p>
-                        My goal is to become a skilled professional who can
-                        create useful, creative, and meaningful digital
-                        experiences.
-                    </p>
-
-                    <a href="#contact" class="text-link">Let's connect →</a>
-                </div>
+        <article class="project-card reveal">
+          <div class="project-art shop-art">
+            <div class="shop-window">
+              <span>THE EVERYDAY EDIT</span>
+              <div class="shop-product"><b>01</b></div>
+              <div class="shop-product second"><b>02</b></div>
+              <small>DISCOVER SOMETHING NEW →</small>
             </div>
-        </section>
+            <span class="art-index">05</span>
+          </div>
+          <div class="project-details">
+            <div><span class="project-type">FRONT-END CONCEPT</span><h3>E-Commerce Experience</h3></div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p>A visual storefront concept exploring product layouts and online shopping experiences.</p>
+          <div class="project-tags"><span>HTML</span><span>CSS</span><span>DESIGN</span></div>
+        </article>
 
-        <!-- Skills Section -->
-        <section class="skills section" id="skills">
-            <div class="section-heading reveal">
-                <p class="eyebrow">WHAT I AM LEARNING</p>
-                <h2>My <span class="highlight">Skills</span></h2>
-                <p>Technologies and skills I continue to develop.</p>
+        <article class="project-card reveal">
+          <div class="project-art code-art">
+            <div class="code-window">
+              <span>JAVA / PRACTICE.JAVA</span>
+              <code><i>public class</i> Learning {<br>
+                &nbsp; <b>void</b> grow() {<br>
+                &nbsp;&nbsp; System.out.println(<em>"Keep going!"</em>);<br>
+                &nbsp; }<br>
+                }
+              </code>
             </div>
+            <span class="art-index">06</span>
+          </div>
+          <div class="project-details">
+            <div><span class="project-type">LEARNING COLLECTION</span><h3>Java Practice</h3></div>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p>A collection of programming exercises exploring Java basics and problem-solving.</p>
+          <div class="project-tags"><span>JAVA</span><span>OOP</span><span>LOGIC</span></div>
+        </article>
 
-            <div class="skills-container">
+      </div>
 
-                <div class="skill-card reveal">
-                    <div class="skill-icon">🌐</div>
-                    <h3>HTML</h3>
-                    <p>Building the structure of web pages.</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="85%"></div>
-                    </div>
-                    <span class="skill-level">Learning Progress</span>
-                </div>
+      <p class="projects-disclaimer">
+        Note: Some entries are concepts or learning exercises created to demonstrate
+        design directions and skills in progress. They are not presented as completed client projects.
+      </p>
+    </section>
 
-                <div class="skill-card reveal">
-                    <div class="skill-icon">🎨</div>
-                    <h3>CSS</h3>
-                    <p>Designing beautiful and responsive layouts.</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="75%"></div>
-                    </div>
-                    <span class="skill-level">Learning Progress</span>
-                </div>
+    <!-- JOURNEY -->
+    <section class="journey section" id="journey">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / THE PROCESS</p>
+        <h2>Still learning.<br><em>Still becoming.</em></h2>
+      </div>
 
-                <div class="skill-card reveal">
-                    <div class="skill-icon">⚡</div>
-                    <h3>JavaScript</h3>
-                    <p>Adding interactions and functionality to websites.</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="60%"></div>
-                    </div>
-                    <span class="skill-level">Learning Progress</span>
-                </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="timeline-number">01</span>
+          <div><small>THE BEGINNING</small><h3>Discovering Technology</h3>
+            <p>My curiosity about computers and technology became the starting point of my IT journey.</p></div>
+          <span class="timeline-symbol">✳</span>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="timeline-number">02</span>
+          <div><small>THE FOUNDATION</small><h3>Learning the Basics</h3>
+            <p>Exploring programming, web development, and the fundamentals of building digital solutions.</p></div>
+          <span class="timeline-symbol">⌘</span>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="timeline-number">03</span>
+          <div><small>THE PRESENT</small><h3>Creating & Experimenting</h3>
+            <p>Turning lessons into projects, trying new ideas, and improving through practice.</p></div>
+          <span class="timeline-symbol">✦</span>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="timeline-number">04</span>
+          <div><small>WHAT'S NEXT</small><h3>Building My Future</h3>
+            <p>Growing into a skilled IT professional and creating work that makes a meaningful impact.</p></div>
+          <span class="timeline-symbol">↗</span>
+        </div>
+      </div>
+    </section>
 
-                <div class="skill-card reveal">
-                    <div class="skill-icon">💻</div>
-                    <h3>Java</h3>
-                    <p>Understanding programming and problem-solving.</p>
-                    <div class="skill-bar">
-                        <div class="skill-progress" data-width="65%"></div>
-                    </div>
-                    <span class="skill-level">Learning Progress</span>
-                </div>
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="contact-world">
+        <div class="contact-orbit orbit-a"></div>
+        <div class="contact-orbit orbit-b"></div>
+        <div class="contact-glow"></div>
 
-            </div>
-        </section>
+        <div class="contact-content reveal">
+          <p class="eyebrow">05 / HAVE AN IDEA?</p>
+          <h2>Let's make<br>something <em>happen.</em></h2>
+          <p>Have a question, an opportunity, or simply want to connect? My inbox is open.</p>
+          <a class="primary-button contact-button" href="mailto:hanedjakemaodi05@gmail.com">
+            Send me an email <span>↗</span>
+          </a>
+        </div>
 
-        <!-- Projects Section -->
-        <section class="projects section" id="projects">
-            <div class="section-heading reveal">
-                <p class="eyebrow">SOME OF MY WORK</p>
-                <h2>Featured <span class="highlight">Projects</span></h2>
-                <p>A collection of projects and activities from my learning journey.</p>
-            </div>
+        <div class="contact-decoration">LET'S CONNECT · LET'S CREATE · LET'S GROW</div>
+      </div>
 
-            <div class="projects-grid">
+      <div class="contact-links">
+        <a href="mailto:hanedjakemaodi05@gmail.com">
+          <span>EMAIL</span><strong>hanedjakemaodi05@gmail.com</strong><b>↗</b>
+        </a>
+        <a href="https://www.facebook.com/search/top/?q=Haned%20Jake%20Amodia" target="_blank" rel="noopener noreferrer">
+          <span>FACEBOOK</span><strong>Haned Jake Amodia</strong><b>↗</b>
+        </a>
+      </div>
+    </section>
 
-                <article class="project-card reveal">
-                    <div class="project-image project-one">
-                        <span>01</span>
-                        <div class="project-shape">✦</div>
-                    </div>
+  </main>
 
-                    <div class="project-info">
-                        <p class="project-category">WEB DEVELOPMENT</p>
-                        <h3>Personal Portfolio</h3>
-                        <p>
-                            A personal website that introduces me, my skills,
-                            and my projects using HTML, CSS, and JavaScript.
-                        </p>
-                        <div class="project-tags">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-                    </div>
-                </article>
+  <footer class="site-footer">
+    <a href="#home" class="logo">H<span>.</span>J.A</a>
+    <p>DESIGNED WITH CURIOSITY. BUILT WITH PURPOSE.</p>
+    <span>© <span id="year"></span> HANED JAKE AMODIA</span>
+  </footer>
 
-                <article class="project-card reveal">
-                    <div class="project-image project-two">
-                        <span>02</span>
-                        <div class="project-shape">⌘</div>
-                    </div>
-
-                    <div class="project-info">
-                        <p class="project-category">PROGRAMMING</p>
-                        <h3>Student Management System</h3>
-                        <p>
-                            A programming project designed to organize
-                            student information and demonstrate basic
-                            programming concepts.
-                        </p>
-                        <div class="project-tags">
-                            <span>Java</span>
-                            <span>Programming</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-image project-three">
-                        <span>03</span>
-                        <div class="project-shape">✧</div>
-                    </div>
-
-                    <div class="project-info">
-                        <p class="project-category">CREATIVE DESIGN</p>
-                        <h3>Creative Web Design</h3>
-                        <p>
-                            An exploration of colors, layouts, and
-                            creative elements to create an engaging
-                            website experience.
-                        </p>
-                        <div class="project-tags">
-                            <span>UI Design</span>
-                            <span>CSS</span>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section class="contact section" id="contact">
-            <div class="contact-container reveal">
-                <p class="eyebrow">HAVE SOMETHING IN MIND?</p>
-
-                <h2>
-                    Let's Create Something<br>
-                    <span class="highlight">Amazing Together.</span>
-                </h2>
-
-                <p>
-                    I'm always open to learning, connecting,
-                    and exploring new opportunities.
-                    Feel free to reach out!
-                </p>
-
-                <a href="mailto:your.email@example.com" class="btn btn-primary">
-                    Send Me an Email →
-                </a>
-
-                <div class="contact-details">
-                    <span>📍 Philippines</span>
-                    <span>✉️ your.email@example.com</span>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <a href="#home" class="footer-logo">H<span>.</span>J</a>
-
-        <p>Designed and created by Haned Jake Amodia.</p>
-
-        <p>© <span id="year"></span> All Rights Reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
-
